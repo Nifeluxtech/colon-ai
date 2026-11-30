@@ -1,5 +1,6 @@
 package ng.nifelux.colonai
 
+import android.annotation.SuppressLint
 import android.webkit.WebSettings
 import androidx.webkit.UserAgentMetadata
 import androidx.webkit.WebSettingsCompat
@@ -12,6 +13,8 @@ import androidx.webkit.WebViewFeature
  * dropped where the device's WebView allows it; older WebViews keep them and nothing breaks.
  */
 object WebIdentity {
+    // The header allow-list is marked restricted in androidx.webkit 1.12 but is public on the WebView side.
+    @SuppressLint("RestrictedApi")
     fun apply(s: WebSettings, desktop: Boolean) {
         try {
             if (WebViewFeature.isFeatureSupported(WebViewFeature.REQUESTED_WITH_HEADER_ALLOW_LIST)) {
