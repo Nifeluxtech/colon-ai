@@ -29,8 +29,16 @@ const perReader = async (req) => {
   return limited(`reader-guest:${req.ip}`, 60, 60);
 };
 
+const perEmbed = async (req) => {
+  if (req.user) return limited(`embed:u${req.user.id}`, 60, 60);
+  guestOrigin(req);
+  return limited(`embed-guest:${req.ip}`, 60, 60);
+};
+
 const r = new Router();
 r.get('/browser/fetch', h.reader.gate, perReader, h.reader.getFetch);
+// 0.40.0: can the web browser show this page live in its frame? Headers only, so a looser limit.
+r.get('/browser/embed', h.reader.gate, perEmbed, h.embed.getEmbed);
 
 r.get('/browser/session', requireUser, perUser('browser-session-read', 600, 3600), h.session.getSession);
 // A session with 30 tabs and their back/forward stacks can pass the default 64 KB JSON cap.

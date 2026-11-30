@@ -1,17 +1,17 @@
 {
-  "versionName": "0.39.4",
-  "versionCode": 3904,
-  "apkUrl": "https://github.com/Nifeluxtech/colon-ai/releases/download/v0.39.4/colon-ai-0.39.4.apk",
-  "releaseUrl": "https://github.com/Nifeluxtech/colon-ai/releases/tag/v0.39.4",
-  "notes": "Bug-fix release for Colon JetX; Colon AI is unchanged from 0.39.0.",
+  "versionName": "0.40.0",
+  "versionCode": 4000,
+  "apkUrl": "https://github.com/Nifeluxtech/colon-ai/releases/download/v0.40.0/colon-ai-0.40.0.apk",
+  "releaseUrl": "https://github.com/Nifeluxtech/colon-ai/releases/tag/v0.40.0",
+  "notes": "YouTube works in Colon's browser panel: tabs now present themselves as Chrome, and pages can no longer jump you into another app by themselves.",
   "minSupportedVersionCode": 0,
-  "publishedAt": "2026-11-27",
+  "publishedAt": "2026-11-30",
   "browser": {
-    "versionName": "0.39.4",
-    "versionCode": 3904,
-    "apkUrl": "https://github.com/Nifeluxtech/colon-ai/releases/download/v0.39.4/colon-browser-0.39.4.apk",
-    "releaseUrl": "https://github.com/Nifeluxtech/colon-ai/releases/tag/v0.39.4",
-    "notes": "Bug-fix release for Colon JetX; Colon Browser is unchanged from 0.39.0.",
+    "versionName": "0.40.0",
+    "versionCode": 4000,
+    "apkUrl": "https://github.com/Nifeluxtech/colon-ai/releases/download/v0.40.0/colon-browser-0.40.0.apk",
+    "releaseUrl": "https://github.com/Nifeluxtech/colon-ai/releases/tag/v0.40.0",
+    "notes": "YouTube works in Colon Browser: tabs now present themselves as Chrome, and pages can no longer jump you into another app by themselves.",
     "minSupportedVersionCode": 0
   }
 }

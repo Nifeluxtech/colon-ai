@@ -3,6 +3,7 @@
 import { Colon } from '../colon.js';
 import { ColonURL } from '../url.js';
 import { appPromptHtml, bindAppPrompt } from './app-prompt.js';
+import { frameHtml } from './frame.js';
 import { QUICK, siteLetter } from './shared.js';
 
 var C = Colon, U = ColonURL, icon = C.icon, esc = C.esc;
@@ -26,6 +27,8 @@ export function installViewport(ctx) {
     var p = pg.page;
     if (p.internal) { ctx.vp.innerHTML = newTabPage(); bindNewTab(); return; }
     if (p.search) { ctx.vp.innerHTML = searchPage(p.search); return; }
+    if (p.frame) { ctx.vp.innerHTML = frameHtml(p, appPromptHtml(false)); bindAppPrompt(ctx.vp, renderViewport);
+      return; }
     // Web light mode: the app prompt above the page; a mocked server-reader page says "Preview".
     ctx.vp.innerHTML = appPromptHtml(false) + '<article class="cb-reader" data-size="' + esc(ctx.settings.readerFont)
       + '"><header class="cb-reader-head"><span class="badge' + (p.preview ? ' warn' : '') + '">' + icon('reader')

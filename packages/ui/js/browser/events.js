@@ -81,7 +81,8 @@ export function bindEvents(ctx) {
       'send-summary': function () { var t = ctx.runner.state(); if (t && ctx.opts.onSummary) ctx.opts.onSummary(
         t.summary,
         t.sources, t.goal); },
-      ask: function () { if (ctx.opts.onAsk) ctx.opts.onAsk(ctx.active().url); }
+      ask: function () { if (ctx.opts.onAsk) ctx.opts.onAsk(ctx.active().url); },
+      reader: function () { ctx.readerView(); }
     };
     if (acts[act]) acts[act]();
   });

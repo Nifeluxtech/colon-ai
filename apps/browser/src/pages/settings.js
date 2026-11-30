@@ -44,6 +44,8 @@ function settingsPage(box) {
         'Auto', 'devices']].map(function (t) { return '<button type="button" data-theme-set="' + t[0]
         + '" aria-pressed="' + (C.theme.get() === t[0]) + '">' + icon(t[2]) + t[1] + '</button>';
         }).join('') + '</div></div>' +
+      sel('webView', 'Open web pages as', 'Live view shows the real site when it allows it; Reader is clean text.',
+        s.webView, [['live', 'Live view'], ['reader', 'Reader']]) +
       sel('readerFont', 'Reader text size', '', s.readerFont, [['sm', 'Small'], ['md', 'Medium'], ['lg', 'Large']])
         + '</div>' +
       '<div class="section-title">Privacy</div><div class="list">' +

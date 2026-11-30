@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.40.0 (2026-11-30) · Web browser live view, YouTube in the app browsers
+
+- **Live view on the web** (`packages/ui/js/browser/frame.js`): Colon Browser on the web, and Colon AI's browser
+  panel on the web, now open pages live in a frame when the site allows it, instead of the reader. New
+  `GET /browser/embed?url=` (`modules/browser/embed.js`) asks for the page's headers only (the reader's
+  SSRF-guarded fetch, body never read, https only, cached 10 minutes, 60 a minute) and answers
+  `{ url, embed, reason? }` from X-Frame-Options and CSP frame-ancestors. YouTube video links (watch, shorts,
+  live, youtu.be) open in YouTube's own embed player, start time kept. Sites that refuse frames (most big sites,
+  YouTube's home page) still open in the reader with the app bar. The frame is sandboxed (scripts, forms, pop-ups,
+  fullscreen video). A slim bar offers Reader view and Original. Saga's own browsing always uses the reader.
+  Setting: Open web pages as Live view (default) or Reader.
+- **"Use the app" notice**: the first live page of a visit shows a toast, "For a better experience, use the Colon
+  Browser app", with Get the app, as well as the existing app bar above the page.
+- **YouTube in the Android browsers** (Colon Browser and Colon AI's panel share `BrowserWeb`): new `WebIdentity`
+  drops the `X-Requested-With` header (the app's package name on every request) and renames the "Android WebView"
+  brand in the Sec-CH-UA client hints to "Google Chrome", where the device's WebView supports it. Pages can no
+  longer open another app without a tap (YouTube's automatic "open the app" jump); a tapped link still does.
+- Not verified on a device: whether YouTube's block came from these signals (inferred), and which sites a user
+  will meet that refuse frames.
+- Tests: `browser-embed.test.js`, `live-view.test.js`, `WebIdentityTest`.
+
 ## 0.39.4 (2026-11-27) · Colon JetX: "Cash out at X" from the engine's estimate, the guessed range removed
 
 - **Cash out** (`modules/crash/cashout.js`; `GET /crash/live` and `GET /crash/analysis` gain `cashout { at | null,
