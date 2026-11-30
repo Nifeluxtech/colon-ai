@@ -1,17 +1,17 @@
 {
-  "versionName": "0.40.0",
-  "versionCode": 4000,
-  "apkUrl": "https://github.com/Nifeluxtech/colon-ai/releases/download/v0.40.0/colon-ai-0.40.0.apk",
-  "releaseUrl": "https://github.com/Nifeluxtech/colon-ai/releases/tag/v0.40.0",
-  "notes": "YouTube works in Colon's browser panel: tabs now present themselves as Chrome, and pages can no longer jump you into another app by themselves.",
+  "versionName": "0.40.1",
+  "versionCode": 4001,
+  "apkUrl": "https://github.com/Nifeluxtech/colon-ai/releases/download/v0.40.1/colon-ai-0.40.1.apk",
+  "releaseUrl": "https://github.com/Nifeluxtech/colon-ai/releases/tag/v0.40.1",
+  "notes": "A new navy look for the in-chat browser: its new-tab page with Quick Access and search shortcuts, and new sheets for tabs and downloads.",
   "minSupportedVersionCode": 0,
-  "publishedAt": "2026-11-30",
+  "publishedAt": "2026-12-01",
   "browser": {
-    "versionName": "0.40.0",
-    "versionCode": 4000,
-    "apkUrl": "https://github.com/Nifeluxtech/colon-ai/releases/download/v0.40.0/colon-browser-0.40.0.apk",
-    "releaseUrl": "https://github.com/Nifeluxtech/colon-ai/releases/tag/v0.40.0",
-    "notes": "YouTube works in Colon Browser: tabs now present themselves as Chrome, and pages can no longer jump you into another app by themselves.",
+    "versionName": "0.40.1",
+    "versionCode": 4001,
+    "apkUrl": "https://github.com/Nifeluxtech/colon-ai/releases/download/v0.40.1/colon-browser-0.40.1.apk",
+    "releaseUrl": "https://github.com/Nifeluxtech/colon-ai/releases/tag/v0.40.1",
+    "notes": "Colon Browser has a new premium look: a navy home page with Quick Access, Study / Developer / Research search, Hey Colon and Browser Tools, plus new sheets for tabs, bookmarks, history, downloads and the menu.",
     "minSupportedVersionCode": 0
   }
 }

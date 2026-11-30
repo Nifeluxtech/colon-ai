@@ -9,6 +9,7 @@ import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
 import android.view.inputmethod.InputMethodManager
 import android.webkit.WebView
+import androidx.webkit.ScriptHandler
 
 /**
  * 0.10.2: a browser tab's WebView that can ignore the user while Saga drives in "AI only" ([guard], from
@@ -25,6 +26,8 @@ class TabWebView(context: Context) : WebView(context) {
     /** 0.10.3: the desktop-layout script (DesktopView) to run as each page starts, on WebViews that can't inject it
      *  at document start; null otherwise. */
     var desktopScript: String? = null
+    /** 0.40.1: the document-start desktop-layout script added to this WebView, so "Desktop site" off removes it. */
+    var desktopHandler: ScriptHandler? = null
     private var sagaDepth = 0
 
     /** Runs [block] (a dispatch of Saga's own MotionEvents) as Saga's input, which the lock lets through. */

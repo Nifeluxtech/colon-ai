@@ -28,6 +28,11 @@ interface BrowserHost {
     /** Google or bank sign-in: opens in a Chrome Custom Tab, and the tab reloads when the user comes back. */
     fun openSignIn(url: String)
 
+    /** 0.40.1: the user tapped one of the home page's own links (HomePage.ACTIONS: the "Hey Colon" card, Browser
+     *  Tools). Colon Browser opens the sheet or app it names; a screen that shows the home page without them
+     *  (HomePage.html actions = false) never gets one. */
+    fun onHomeAction(action: String) {}
+
     /** Saga's control changed (mode, pause, handoff): the chat page is told (ChatBrowserPanel). */
     fun onControlChanged() {}
 

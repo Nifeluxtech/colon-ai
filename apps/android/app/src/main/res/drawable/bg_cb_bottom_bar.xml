@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.40.1: Colon Browser's bottom bar: navy with a hairline on top. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle"><solid android:color="@color/cb_line_soft"/></shape>
+    </item>
+    <item android:top="1dp">
+        <shape android:shape="rectangle"><solid android:color="@color/cb_bar"/></shape>
+    </item>
+</layer-list>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.40.1: the Home button's blue pill in the middle of Colon Browser's bottom bar. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:width="52dp" android:height="36dp" android:gravity="center">
+        <shape android:shape="rectangle">
+            <gradient android:angle="315" android:startColor="@color/cb_accent_soft" android:endColor="@color/cb_accent"/>
+            <corners android:radius="18dp"/>
+        </shape>
+    </item>
+</layer-list>
