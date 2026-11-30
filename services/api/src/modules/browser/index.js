@@ -10,9 +10,11 @@ module.exports = {
   store: require('./store'),
   bridge: require('./bridge'),
   frames: require('./frames'),
+  embed: require('./embed'),
   handlers: {
     reader: require('./handlers/reader'),
     session: require('./handlers/session'),
     history: require('./handlers/history'),
+    embed: require('./handlers/embed'),
   },
 };

@@ -4,7 +4,8 @@ var DEFAULT_SETTINGS = {
   homepage: 'colon://newtab', engine: 'google', theme: 'system-app', restoreSession: true,
   loadImages: true, blockTrackers: true, doNotTrack: true, saveHistory: true,
   permissions: { microphone: 'ask', location: 'block', notifications: 'block', camera: 'ask' },
-  askWhereToSave: false, downloadOpenAfter: false, aiApproval: 'sensitive', readerFont: 'md'
+  askWhereToSave: false, downloadOpenAfter: false, aiApproval: 'sensitive', readerFont: 'md',
+  webView: 'live'
 };
 var MAX_PAGE = 2 * 1024 * 1024, TIMEOUT = 12000;
 

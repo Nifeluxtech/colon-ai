@@ -21,6 +21,7 @@ import { ColonURL } from '../url.js';
 import { installActions } from './actions.js';
 import { buildApi } from './api.js';
 import { bindEvents } from './events.js';
+import { installFrame } from './frame.js';
 import { installNav } from './nav.js';
 import { installSession } from './session.js';
 import { installSide } from './side.js';
@@ -36,6 +37,7 @@ var C = Colon, U = ColonURL, icon = C.icon, esc = C.esc;
 function create(container, opts) {
   var ctx = { container: container, opts: opts };
   installSession(ctx); installNav(ctx); installTabs(ctx); installSide(ctx); installViewport(ctx); installActions(ctx);
+  installFrame(ctx);
   ctx.opts = ctx.opts || {};
   ctx.data = ColonBrowserData.get();
   ctx.variant = ctx.opts.variant || 'full';

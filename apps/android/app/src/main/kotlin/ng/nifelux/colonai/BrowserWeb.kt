@@ -87,6 +87,7 @@ object BrowserWeb {
         val base = WebSettings.getDefaultUserAgent(wv.context)
         wv.settings.userAgentString = (if (desktop) UserAgents.desktop(base) else UserAgents.mobile(base)) + " " +
             ShellWeb.UA_TOKEN
+        WebIdentity.apply(wv.settings, desktop) // 0.40.0: no X-Requested-With, Chrome in the client hints (YouTube)
         wv.settings.loadWithOverviewMode = true
         wv.settings.useWideViewPort = true
     }
@@ -99,6 +100,9 @@ object BrowserWeb {
             }
             if (UrlRules.isWebUrl(url) || url.startsWith("about:")) return false
             if (!request.isForMainFrame) return true
+            // 0.40.0: a page can't send you to another app by itself (YouTube's automatic "open the app" jump);
+            // a link you tap still opens it, as in Chrome.
+            if (!request.hasGesture()) return true
             External.open(a.activity, url)?.let { view.loadUrl(it) }
             return true
         }

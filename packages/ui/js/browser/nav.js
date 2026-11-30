@@ -38,7 +38,7 @@ export function installNav(ctx) {
     else if (q) job = ctx.data.search(q, ctx.settings.engine, { signal: ctl.signal }).then(function (s) { return {
       url: url,
       title: q + ' · Search', search: s }; });
-    else job = ctx.data.fetchPage(url, { signal: ctl.signal });
+    else job = ctx.openPage(url, o, ctl.signal); // 0.40.0: live view on the web when the site allows it (frame.js)
     return job.then(function (page) {
       if (ctl.signal.aborted) throw Object.assign(new Error('aborted'), { name: 'AbortError' });
       if (page.url && page.url !== url && !/^colon:/.test(url) && !q) tab.url = page.url;
