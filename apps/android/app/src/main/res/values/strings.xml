@@ -78,6 +78,13 @@
     <string name="share_page">Share page</string>
     <string name="open_in_app">Open in another app</string>
     <string name="back_to_chat">Open Colon AI</string>
+    <!-- 0.40.1: Colon Browser's sheets and menu (BrowserSheet, EntryList, BrowserMenu). -->
+    <string name="current_tab">Current</string>
+    <string name="share_short">Share</string>
+    <string name="bookmark_short">Bookmark</string>
+    <string name="bookmark_saved">Bookmarked</string>
+    <string name="menu_more">More</string>
+    <string name="private_tabs_open">%1$d private</string>
     <string name="remove_item">Remove %1$s</string>
     <string name="ssl_blocked">Blocked: this site\'s security certificate isn\'t valid.</string>
     <string name="clear_data">Clear browsing data</string>

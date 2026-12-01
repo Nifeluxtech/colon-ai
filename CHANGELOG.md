@@ -1,5 +1,40 @@
 # Changelog
 
+## 0.40.1 (2026-12-01) · Colon Browser premium redesign
+
+- **Home page** (`HomePage`, new `HomeStyle`): the new-tab page is rebuilt in deep navy with soft blue glows (always
+  navy in Colon Browser, whatever the phone's theme): the Colon Browser mark (blue and orange flame) with "Browse
+  Smarter. Do More.", a rounded search box with a Search button (Enter still searches Google) and Study / Developer
+  / Research buttons that send the same words to Google Scholar, Stack Overflow and Perplexity, a "Hey Colon" card
+  whose Chat Now opens Colon AI (or offers its download, as the menu's Open Colon AI does), Quick Access tiles
+  (Google, YouTube, WhatsApp, Facebook, X, Wikipedia, ChatGPT, Gmail, Netflix, Jumia: coloured letter / icon tiles,
+  no network assets), the user's bookmarks as letter tiles, and a Browser Tools row (Bookmarks, History,
+  Downloads, Tabs, Private). Private tabs get a violet version with a "Private tab" badge. Still static HTML with
+  no script, inline CSS and SVG only.
+- **Home page actions**: the card and the tools row are `colon:` links handled only on a user's tap on the home
+  page itself (`HomePage.action`, `BrowserWeb`, `BrowserHost.onHomeAction`); a web page can't open them. Colon
+  AI's in-chat browser panel keeps the page without them (`actions = false`).
+- **Sheets** (new `BrowserSheet`, `MenuGrid`; `EntryList`, `BrowserMenu`): tabs, bookmarks, history and downloads
+  open in a navy bottom sheet with rounded cards, coloured letter avatars per site (file type for downloads, a
+  violet mark for private tabs), a "Current" tag on the open tab and full-width New tab / New private tab / All
+  downloads buttons, instead of a stock list dialog. The ⋮ menu is a sheet too: a grid of shortcuts (New tab,
+  Private, Tabs, Bookmark this page, Bookmarks, History, Downloads, Desktop site, Share) over a card of page and
+  app actions; the same items and conditions as the old pop-up menu.
+- **Bars** (`activity_browser.xml`): navy top and bottom bars in both themes, a rounded address field, a blue Home
+  pill and light system-bar icons; a private tab's violet bar now reaches under the status bar.
+- **Desktop site now really loads the desktop page** (`BrowserWeb.desktopLayout`, new `DesktopUrls`): a desktop
+  tab in Colon Browser (turned on, restored as desktop, or a pop-up from a desktop tab) now also lays pages out
+  wide with the chat panel's `DesktopView` script (width from the phone's narrowest side; the document-start
+  script's handler is kept on the `TabWebView` and removed when it is turned off), instead of only swapping the user
+  agent while the page kept `width=device-width`. The toggle loads the desktop address of a mobile one
+  (m.youtube.com, m.facebook.com, mobile.twitter.com -> www.; en.m.wikipedia.org -> en.wikipedia.org) instead of
+  reloading it, and turning it off goes back to m. for YouTube, Facebook and Wikipedia; other pages just reload.
+  Colon AI's panel is unchanged.
+- Not verified on a device (no Android build here): how the sheets and bars look on real phones, and lint.
+  Compiled against the real libraries and the unit tests run off-device.
+- Tests: `HomePageTest` (escaping, markers, offline, private variant, which taps run an action, avatars),
+  `DesktopUrlsTest`.
+
 ## 0.40.0 (2026-11-30) · Web browser live view, YouTube in the app browsers
 
 - **Live view on the web** (`packages/ui/js/browser/frame.js`): Colon Browser on the web, and Colon AI's browser

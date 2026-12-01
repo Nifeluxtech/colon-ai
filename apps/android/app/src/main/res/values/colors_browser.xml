@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.40.1 Colon Browser premium look: deep navy in light and dark mode alike (the home page, address and bottom
+     bars, and the tabs / bookmarks / history / downloads / menu sheets). Private tabs are violet. -->
+<resources>
+    <color name="cb_bg">#050A1C</color>
+    <color name="cb_bar">#0A1230</color>
+    <color name="cb_sheet">#0B1430</color>
+    <color name="cb_card">#111C40</color>
+    <color name="cb_card_active">#17285E</color>
+    <color name="cb_card_pressed">#1B2C66</color>
+    <color name="cb_field">#101A3C</color>
+    <color name="cb_line">#24366F</color>
+    <color name="cb_line_soft">#18244F</color>
+    <color name="cb_accent">#3D6BFF</color>
+    <color name="cb_accent_soft">#7FA2FF</color>
+    <color name="cb_flame">#FF9A3D</color>
+    <color name="cb_text">#EEF3FF</color>
+    <color name="cb_muted">#8C9BC6</color>
+    <color name="cb_private">#170F36</color>
+    <color name="cb_private_field">#251A55</color>
+    <color name="cb_private_accent">#A78BFA</color>
+</resources>

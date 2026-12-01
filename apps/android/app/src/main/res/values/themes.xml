@@ -72,6 +72,21 @@
         <item name="tint">@color/colon_text</item>
     </style>
 
+    <!-- 0.40.1 Colon Browser premium look: the navy bottom bar's icons, and the bottom sheets (tabs, bookmarks,
+         history, downloads and the menu) on navy with Material 3's rounded top corners. -->
+    <style name="Colon.BarIcon" parent="Colon.IconButton">
+        <item name="tint">@color/cb_text</item>
+    </style>
+
+    <style name="Colon.Sheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Colon.Sheet.Modal</item>
+        <item name="colorPrimary">@color/cb_accent</item>
+    </style>
+
+    <style name="Colon.Sheet.Modal" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/cb_sheet</item>
+    </style>
+
     <!-- 0.34.0 Colon JetX: the mode and layout chips on the split screen's divider bar (activity_jetx.xml). -->
     <style name="Colon.JetxChip" parent="">
         <item name="android:layout_width">wrap_content</item>

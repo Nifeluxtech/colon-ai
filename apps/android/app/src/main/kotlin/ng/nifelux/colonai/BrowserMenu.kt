@@ -3,111 +3,128 @@ package ng.nifelux.colonai
 import android.app.DownloadManager
 import android.content.Context
 import android.content.Intent
-import android.view.View
-import android.widget.PopupMenu
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
-/** Colon Browser's menu, tab list and the bookmarks / history / downloads lists. */
+/** Colon Browser's menu, tab list and the bookmarks / history / downloads lists (0.40.1: navy sheets). */
 object BrowserMenu {
-    private const val NEW_TAB = 1
-    private const val NEW_PRIVATE = 2
-    private const val BOOKMARK = 3
-    private const val BOOKMARKS = 4
-    private const val HISTORY = 5
-    private const val DOWNLOADS = 6
-    private const val DESKTOP = 7
-    private const val SHARE = 8
-    private const val OPEN_OTHER = 9
-    private const val ASK_COLON = 10
-    private const val SAGA = 11
-    private const val CLEAR = 12
-    private const val CLOSE_PRIVATE = 13
-    private const val COLON_AI = 14
-
-    fun show(a: BrowserActivity, anchor: View) {
+    /** The menu (0.40.1: a navy sheet with a grid of shortcuts and a card of page and app actions). */
+    fun show(a: BrowserActivity) {
         val tab = a.tabs.active
         val pageUrl = tab?.url?.takeIf { UrlRules.isWebUrl(it) }
-        val menu = PopupMenu(a, anchor)
-        val m = menu.menu
-        var order = 0
-        fun add(id: Int, res: Int) = m.add(0, id, order++, res)
-        add(NEW_TAB, R.string.new_tab)
-        add(NEW_PRIVATE, R.string.new_private_tab)
-        if (pageUrl != null && tab.incognito.not()) {
-            add(BOOKMARK, if (a.store.isBookmarked(pageUrl)) R.string.remove_bookmark else R.string.add_bookmark)
+        val private = tab?.incognito == true
+        val subtitle = when {
+            private -> a.getString(R.string.private_tab)
+            pageUrl != null -> UrlRules.originOf(pageUrl)?.substringAfter("://") ?: pageUrl
+            else -> a.getString(R.string.new_tab)
         }
-        add(BOOKMARKS, R.string.bookmarks)
-        add(HISTORY, R.string.history)
-        add(DOWNLOADS, R.string.downloads)
-        if (tab != null) add(DESKTOP, R.string.desktop_site).apply { isCheckable = true; isChecked = tab.desktop }
-        if (pageUrl != null) {
-            add(SHARE, R.string.share_page)
-            add(OPEN_OTHER, R.string.open_in_app)
-            if (!tab.incognito) add(ASK_COLON, R.string.ask_colon_ai)
-        }
-        add(SAGA, R.string.saga_status)
-        add(CLEAR, R.string.clear_data)
-        if (a.tabs.tabs.any { it.incognito }) add(CLOSE_PRIVATE, R.string.close_private_tabs)
-        add(COLON_AI, R.string.back_to_chat)
-        menu.setOnMenuItemClickListener { item ->
-            when (item.itemId) {
-                NEW_TAB -> if (a.tabs.open(UrlRules.HOME) == null) a.tabLimitReached()
-                NEW_PRIVATE -> a.openPrivateTab()
-                BOOKMARK -> pageUrl?.let {
-                    a.toast(a.getString(if (a.store.toggleBookmark(it, tab.title)) R.string.bookmarked
-                    else R.string.bookmark_removed))
-                }
-                BOOKMARKS -> entries(a, R.string.bookmarks, a.store.bookmarks(), R.string.no_bookmarks) {
-                    a.store.removeBookmark(it)
-                }
-                HISTORY -> entries(a, R.string.history, a.store.history(), R.string.no_history) {
-                    a.store.removeHistory(it)
-                }
-                DOWNLOADS -> showDownloads(a, a.store)
-                DESKTOP -> a.toggleDesktop()
-                SHARE -> pageUrl?.let { share(a, it, tab.title) }
-                OPEN_OTHER -> pageUrl?.let { UpdateChecker.openExternal(a, it) }
-                ASK_COLON -> pageUrl?.let { askColonAi(a, it, tab.title) }
-                SAGA -> a.saga.showStatus()
-                CLEAR -> a.clearData.launch(Intent(a, ClearDataActivity::class.java))
-                CLOSE_PRIVATE -> a.tabs.closePrivate()
-                COLON_AI -> openColonAi(a)
+        val sheet = BrowserSheet(a, a.getString(R.string.app_name), subtitle)
+        val grid = MenuGrid(sheet)
+        grid.tile(R.drawable.ic_add, a.getString(R.string.new_tab)) { newTab(a) }
+        grid.tile(R.drawable.ic_private, a.getString(R.string.private_label)) { a.openPrivateTab() }
+        grid.tile(R.drawable.ic_tabs, a.getString(R.string.tabs_title_short)) { showTabs(a) }
+        if (pageUrl != null && !private) {
+            val saved = a.store.isBookmarked(pageUrl)
+            grid.tile(if (saved) R.drawable.ic_star else R.drawable.ic_star_outline,
+                a.getString(if (saved) R.string.bookmark_saved else R.string.bookmark_short), active = saved) {
+                a.toast(a.getString(if (a.store.toggleBookmark(pageUrl, tab.title)) R.string.bookmarked
+                else R.string.bookmark_removed))
             }
-            true
         }
-        menu.show()
+        grid.tile(R.drawable.ic_star_outline, a.getString(R.string.bookmarks)) { showBookmarks(a) }
+        grid.tile(R.drawable.ic_history, a.getString(R.string.history)) { showHistory(a) }
+        grid.tile(R.drawable.ic_download, a.getString(R.string.downloads)) { showDownloads(a, a.store) }
+        if (tab != null) {
+            grid.tile(R.drawable.ic_desktop, a.getString(R.string.desktop_site), active = tab.desktop) {
+                a.toggleDesktop()
+            }
+        }
+        if (pageUrl != null) grid.tile(R.drawable.ic_share, a.getString(R.string.share_short)) {
+            share(a, pageUrl, tab.title)
+        }
+        grid.finish()
+        val more = MenuGrid.Rows(sheet)
+        if (pageUrl != null) {
+            more.row(R.drawable.ic_open_in_new, a.getString(R.string.open_in_app)) {
+                UpdateChecker.openExternal(a, pageUrl)
+            }
+            if (!private) more.row(R.drawable.ic_sparkle, a.getString(R.string.ask_colon_ai)) {
+                askColonAi(a, pageUrl, tab.title)
+            }
+        }
+        more.row(R.drawable.ic_hand, a.getString(R.string.saga_status)) { a.saga.showStatus() }
+        more.row(R.drawable.ic_delete, a.getString(R.string.clear_data)) {
+            a.clearData.launch(Intent(a, ClearDataActivity::class.java))
+        }
+        if (a.tabs.tabs.any { it.incognito }) more.row(R.drawable.ic_close, a.getString(R.string.close_private_tabs)) {
+            a.tabs.closePrivate()
+        }
+        more.row(R.drawable.ic_chat, a.getString(R.string.back_to_chat)) { openColonAi(a) }
+        sheet.show()
     }
 
+    /** A tap on the home page's "Hey Colon" card or Browser Tools row (HomePage.action, BrowserWeb). */
+    fun homeAction(a: BrowserActivity, action: String) = when (action) {
+        HomePage.ASSISTANT -> openColonAi(a)
+        HomePage.TABS -> showTabs(a)
+        HomePage.BOOKMARKS -> showBookmarks(a)
+        HomePage.HISTORY -> showHistory(a)
+        HomePage.DOWNLOADS -> showDownloads(a, a.store)
+        HomePage.PRIVATE -> a.openPrivateTab()
+        else -> Unit
+    }
+
+    private fun newTab(a: BrowserActivity) { if (a.tabs.open(UrlRules.HOME) == null) a.tabLimitReached() }
+
     fun showTabs(a: BrowserActivity) {
-        val privateLabel = a.getString(R.string.private_label)
+        val privateCount = a.tabs.tabs.count { it.incognito }
         EntryList.show(a, a.getString(R.string.tabs_title, a.tabs.tabs.size),
             a.tabs.tabs.map {
-                EntryList.Item(it.id, (if (it.incognito) "$privateLabel · " else "") + it.label(),
-                    UrlRules.displayUrl(it.url), it === a.tabs.active)
+                EntryList.Item(it.id, it.label(), UrlRules.displayUrl(it.url), it === a.tabs.active, it.incognito)
             },
             a.getString(R.string.no_tabs),
             onPick = { item -> a.tabs.find(item.key)?.let { a.tabs.switchTo(it) } },
             onRemove = { item -> a.tabs.find(item.key)?.let { a.tabs.close(it) } },
-            action = a.getString(R.string.new_tab) to { if (a.tabs.open(UrlRules.HOME) == null) a.tabLimitReached() },
-            neutral = a.getString(R.string.new_private_tab) to { a.openPrivateTab() })
+            action = a.getString(R.string.new_tab) to { newTab(a) },
+            neutral = a.getString(R.string.new_private_tab) to { a.openPrivateTab() },
+            subtitle = if (privateCount > 0) a.getString(R.string.private_tabs_open, privateCount) else null,
+            emptyIcon = R.drawable.ic_tabs, actionIcon = R.drawable.ic_add, neutralIcon = R.drawable.ic_private)
     }
 
+    fun showBookmarks(a: BrowserActivity) =
+        entries(a, R.string.bookmarks, a.store.bookmarks(), R.string.no_bookmarks, R.drawable.ic_star_outline) {
+            a.store.removeBookmark(it)
+        }
+
+    fun showHistory(a: BrowserActivity) =
+        entries(a, R.string.history, a.store.history(), R.string.no_history, R.drawable.ic_history) {
+            a.store.removeHistory(it)
+        }
+
     private fun entries(a: BrowserActivity, titleRes: Int, list: List<BrowserStore.Entry>, emptyRes: Int,
-                        remove: (String) -> Unit) {
+                        emptyIcon: Int, remove: (String) -> Unit) {
         EntryList.show(a, a.getString(titleRes),
             list.map { EntryList.Item(it.url, it.title.ifBlank { it.url }, it.url) }, a.getString(emptyRes),
-            onPick = { a.navigate(it.key) }, onRemove = { remove(it.key) })
+            onPick = { a.navigate(it.key) }, onRemove = { remove(it.key) }, emptyIcon = emptyIcon)
     }
 
     /** The in-app downloads list: tap opens the file, × removes it from the list (the file stays). */
     fun showDownloads(host: BrowserHost, store: BrowserStore) {
         val c = host.activity
         EntryList.show(c, c.getString(R.string.downloads),
-            store.downloads().map { EntryList.Item(it.id.toString(), it.name, UrlRules.displayUrl(it.url)) },
+            store.downloads().map {
+                EntryList.Item(it.id.toString(), it.name, UrlRules.displayUrl(it.url), avatar = fileBadge(it.name))
+            },
             c.getString(R.string.no_downloads),
             onPick = { openDownload(host, it.key.toLongOrNull() ?: -1) },
             onRemove = { it.key.toLongOrNull()?.let { id -> store.removeDownload(id) } },
-            action = c.getString(R.string.all_downloads) to { openSystemDownloads(host) })
+            action = c.getString(R.string.all_downloads) to { openSystemDownloads(host) },
+            emptyIcon = R.drawable.ic_download, actionIcon = R.drawable.ic_open_in_new)
+    }
+
+    /** A download's avatar: its file type ("PDF", "APK"), or its first letter when it has none. */
+    fun fileBadge(name: String): String {
+        val ext = name.substringAfterLast('.', "").uppercase()
+        return if (ext.length in 1..4 && ext.all { it.isLetterOrDigit() }) ext.take(3) else EntryList.avatarLetter(name)
     }
 
     private fun openDownload(host: BrowserHost, id: Long) {
@@ -135,7 +152,7 @@ object BrowserMenu {
         if (!Handoff.askColonAi(a, a.getString(R.string.ask_colon_ai_text, url), title)) offerPartner(a)
     }
 
-    private fun openColonAi(a: BrowserActivity) {
+    fun openColonAi(a: BrowserActivity) {
         if (BuildConfig.IS_BROWSER_APP) { if (!Handoff.launch(a)) offerPartner(a); return }
         a.startActivity(Intent(a, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT))
     }

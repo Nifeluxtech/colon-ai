@@ -72,21 +72,22 @@ class BrowserActivity : AppCompatActivity(), TabManager.Host, BrowserHost {
     override fun onCreate(savedInstanceState: Bundle?) {
         val splash = if (BuildConfig.IS_BROWSER_APP) installSplashScreen() else null
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge(SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT),
-            SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT))
+        // 0.40.1: the bars are always navy, so the system bar icons are always light.
+        enableEdgeToEdge(SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT))
         setContentView(R.layout.activity_browser)
         // Launcher start: the "from Nifelux" splash footer, briefly (the home page is local and paints at once).
         splash?.let { SplashOverlay.start(this, it, savedInstanceState == null && intent?.action == Intent.ACTION_MAIN,
             1000) }
         val root = findViewById<View>(R.id.browser_root)
+        topBar = findViewById(R.id.top_bar)
         ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
             val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
-            v.setPadding(bars.left, bars.top, bars.right, maxOf(bars.bottom, ime.bottom))
+            v.setPadding(bars.left, 0, bars.right, maxOf(bars.bottom, ime.bottom))
+            topBar.setPaddingRelative(topBar.paddingStart, bars.top, topBar.paddingEnd, topBar.paddingBottom) // 0.40.1
             WindowInsetsCompat.CONSUMED
         }
         content = findViewById(R.id.content)
-        topBar = findViewById(R.id.top_bar)
         address = findViewById(R.id.address)
         progress = findViewById(R.id.progress)
         tabCount = findViewById(R.id.tab_count)
@@ -138,7 +139,7 @@ class BrowserActivity : AppCompatActivity(), TabManager.Host, BrowserHost {
         }
         findViewById<View>(R.id.btn_home).setOnClickListener { navigate(UrlRules.HOME) }
         tabCount.setOnClickListener { BrowserMenu.showTabs(this) }
-        findViewById<View>(R.id.btn_menu).setOnClickListener { BrowserMenu.show(this, it) }
+        findViewById<View>(R.id.btn_menu).setOnClickListener { BrowserMenu.show(this) }
         saga.bind(findViewById(R.id.browser_root))
     }
 
@@ -222,13 +223,17 @@ class BrowserActivity : AppCompatActivity(), TabManager.Host, BrowserHost {
     override fun loadInto(webView: WebView, url: String) {
         val tab = tabs.tabs.firstOrNull { it.webView === webView }
         when {
+            // 0.40.1: the home page is always the navy one, with the assistant card and tools (onHomeAction).
             url == UrlRules.HOME -> webView.loadDataWithBaseURL(null,
-                HomePage.html(if (tab?.incognito == true) emptyList() else store.bookmarks(), isDark(),
-                    tab?.incognito == true, PrivateProfiles.supported()), "text/html", "utf-8", null)
+                HomePage.html(if (tab?.incognito == true) emptyList() else store.bookmarks(), true,
+                    tab?.incognito == true, PrivateProfiles.supported(), actions = true), "text/html", "utf-8", null)
             UrlRules.isWebUrl(url) -> webView.loadUrl(url)
             else -> Unit // a blank pop-up tab, filled by its opener
         }
     }
+
+    /** 0.40.1: a tap on the home page's "Hey Colon" card or Browser Tools row (HomePage.action). */
+    override fun onHomeAction(action: String) = BrowserMenu.homeAction(this, action)
 
     /** Opens a new private tab, after a warning when this WebView can't keep its cookies separate. */
     fun openPrivateTab() {
@@ -244,7 +249,13 @@ class BrowserActivity : AppCompatActivity(), TabManager.Host, BrowserHost {
     fun toggleDesktop() {
         val tab = tabs.active ?: return
         tab.desktop = !tab.desktop
-        tab.webView?.let { BrowserWeb.applyUserAgent(it, tab.desktop); it.reload() }
+        tab.webView?.let { wv ->
+            BrowserWeb.applyUserAgent(wv, tab.desktop)
+            BrowserWeb.desktopLayout(wv, tab.desktop) // 0.40.1: lay the page out wide, not just a new user agent
+            val url = wv.url?.takeIf { UrlRules.isWebUrl(it) } ?: tab.url
+            val next = if (tab.desktop) DesktopUrls.desktop(url) else DesktopUrls.mobile(url)
+            if (next != url && UrlRules.isWebUrl(next)) wv.loadUrl(next) else wv.reload() // m.site.com -> www.
+        }
         toast(getString(if (tab.desktop) R.string.desktop_on else R.string.desktop_off))
         scheduleSave()
     }
@@ -325,9 +336,9 @@ class BrowserActivity : AppCompatActivity(), TabManager.Host, BrowserHost {
         val private = tab?.incognito == true
         if (!address.hasFocus()) address.setText(UrlRules.displayUrl(tab?.url))
         address.hint = getString(if (private) R.string.address_hint_private else R.string.address_hint)
-        topBar.setBackgroundColor(ContextCompat.getColor(this, if (private) R.color.colon_private else R.color.colon_bg))
+        topBar.setBackgroundColor(ContextCompat.getColor(this, if (private) R.color.cb_private else R.color.cb_bar))
         address.backgroundTintList = if (private) ColorStateList.valueOf(ContextCompat.getColor(this,
-            R.color.colon_private_field)) else null
+            R.color.cb_private_field)) else null
         val secure = tab?.url?.startsWith("https://") == true
         address.setCompoundDrawablesRelativeWithIntrinsicBounds(when {
             private -> R.drawable.ic_private

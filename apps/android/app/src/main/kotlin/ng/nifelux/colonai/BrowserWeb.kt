@@ -50,6 +50,7 @@ object BrowserWeb {
         // 0.10.3: the chat's AI-only browser always shows the desktop site, laid out wide and zoomed out to fit.
         val desktopWidth = a.desktopLayoutWidth()?.takeIf { !tab.incognito }
         if (desktopWidth != null) { tab.desktop = true; desktopPages(wv, desktopWidth) }
+        else if (tab.desktop) desktopLayout(wv, true) // 0.40.1: a Colon Browser tab restored as desktop
         applyUserAgent(wv, tab.desktop)
         CookieManager.getInstance().setAcceptThirdPartyCookies(wv, false) // privacy default for tabs
         wv.webViewClient = TabClient(a, tab)
@@ -76,10 +77,32 @@ object BrowserWeb {
         val js = DesktopView.script(width)
         val atStart = try {
             WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT).also {
-                if (it) WebViewCompat.addDocumentStartJavaScript(wv, js, setOf("*"))
+                if (it) wv.desktopHandler = WebViewCompat.addDocumentStartJavaScript(wv, js, setOf("*"))
             }
         } catch (_: Exception) { false }
         if (!atStart) wv.desktopScript = js
+    }
+
+    /**
+     * 0.40.1: Colon Browser's "Desktop site" lays pages out like a desktop (DesktopView, the width for this phone's
+     * narrowest side) when [on], and removes that again when off. Without it a responsive site keeps its
+     * `width=device-width` viewport and shows its phone layout even to a desktop user agent.
+     */
+    fun desktopLayout(view: WebView, on: Boolean) {
+        val wv = view as? TabWebView ?: return
+        val active = wv.desktopHandler != null || wv.desktopScript != null
+        if (on == active) return
+        if (on) {
+            val cfg = wv.resources.configuration
+            desktopPages(wv, DesktopView.layoutWidth(minOf(cfg.screenWidthDp, cfg.screenHeightDp)))
+            return
+        }
+        wv.desktopHandler?.let { h ->
+            try { if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) h.remove() }
+            catch (_: Exception) {}
+        }
+        wv.desktopHandler = null
+        wv.desktopScript = null
     }
 
     /** Mobile or desktop site: the user agent (always ending with the app's ColonAndroid token). */
@@ -95,6 +118,10 @@ object BrowserWeb {
     private class TabClient(private val a: BrowserHost, private val tab: BrowserTab) : WebViewClient() {
         override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
             val url = request.url.toString()
+            // 0.40.1: the home page's own colon: links (only a tap, only on the home page itself).
+            if (request.isForMainFrame) HomePage.action(url, tab.url, request.hasGesture())?.let {
+                a.onHomeAction(it); return true
+            }
             if (request.isForMainFrame && UrlRules.needsCustomTab(url, BuildConfig.EXTRA_CUSTOM_TAB_HOSTS)) {
                 a.openSignIn(url); return true
             }
@@ -208,6 +235,12 @@ object BrowserWeb {
                 ?: run { a.tabLimitReached(); return false }
             newTab.popup = true
             val wv = a.tabs.ensureLive(newTab)
+            // 0.40.1: a pop-up from a desktop tab is desktop too (the chat's tabs already are).
+            if (tab.desktop && !newTab.desktop) {
+                newTab.desktop = true
+                applyUserAgent(wv, true)
+                desktopLayout(wv, true)
+            }
             (resultMsg.obj as WebView.WebViewTransport).webView = wv
             resultMsg.sendToTarget()
             return true
