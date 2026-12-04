@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.41.0 (2026-12-04) · Customize page
+
+- **Customize** (new `apps/chat/src/pages/customize.js`, `assets/css/chat-customize.css`): a new signed-in screen,
+  in the sidebar right after Workspace and in Settings › Memory and projects (route `/customize`). A back button,
+  the title, and three rounded cards of rows (tinted icon, title, value on the right, chevron), in dark and light:
+  - **Plugins** ("N added"): the bundled skills (`modules/skills`). A sheet lists them with a switch each; a
+    switched-off skill is never picked for a reply, even when named ("use the … skill"). New `GET /chat/skills`
+    (each skill with `on`) and the chat setting `skillsOff` (known skill ids only).
+  - **Memory**: opens the Memory screen; shows when memory last changed ("1 minute ago"), or Off.
+  - **Personality**: Default, Professional, Friendly, Concise or Playful (chat setting `personality`, saved like
+    every other setting). New `modules/ai/personality.js` puts the choice into the system prompt in every mode,
+    voice included. **Default is `default`**: it adds nothing and keeps the 0.37.0 tone that follows the user, so
+    nobody's replies change until they pick one. With Fun on, Professional and Concise only send a sticker back
+    when the user sent one; Friendly and Playful keep Fun's stickers but set the tone themselves; Fun Off still
+    means no stickers whatever the personality.
+  - **Email**: reads `GET /gmail` (Gmail send, PR #76): connected shows the address, switched on shows **Set up**
+    (opens Google's page), and anything else (the route not there yet, not configured, an error) shows Coming
+    soon, so the row lights up by itself once #76 is merged.
+  - **Calendar, Contacts, Wallet, Passwords, Location**: Coming soon (greyed; a tap says so).
+- **Prompt** (`modules/ai/prompts.js`, `fun.js`, `generate.js`, `chat/browser-tools.js`, `chat/reply.js`,
+  `chat/handlers/messages.js`): each reply reads the user's settings once for `personality` and `skillsOff`.
+- **App guide**: a Customize section, so "how do I change Colon's personality?" gets the exact path.
+- **Tests**: `tests/unit/personality.test.js` (prompt per personality, Fun interplay, unknown ids, the app's list
+  matching the API's, settings validation, switched-off skills).
+- No database migration: both settings live in the existing `chat_settings` JSON.
+
 ## 0.40.1 (2026-12-01) · Colon Browser premium redesign
 
 - **Home page** (`HomePage`, new `HomeStyle`): the new-tab page is rebuilt in deep navy with soft blue glows (always

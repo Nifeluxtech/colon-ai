@@ -91,6 +91,8 @@ async function streamFor(req, res, conv, userMsg, { version = 1, onOpen, route =
   const more = await extra.build({ user: req.user, conv, text: userMsg.content, guard, client });
   // v0.24.0: Developer mode in a project with a connected repository: the model may open its files itself.
   const repo = conv.mode === 'developer' && more.repo ? { projectId: conv.project_id } : null;
+  // 0.41.0: the user's Customize choices: personality (the reply's voice) and the skills they switched off.
+  const prefs = await loadSettings(req.user.id).catch(() => ({}));
   const generate = (args) => browserTools.turn(args, { state, userMsg, messages: all, guard, generate: ai.generate,
     user: req.user, repo });
   return historyFor(req, conv, userMsg.id).then(history => {
@@ -103,6 +105,7 @@ async function streamFor(req, res, conv, userMsg, { version = 1, onOpen, route =
       attachments: fileNames((history[history.length - 1] || {}).files),
       // 0.22.1 voice mode: the plain chain with a brief spoken answer (no browser-tool round trip first).
       history: built.messages, counters, store: persistedStore(conv, { version }), onOpen, voice, fun,
+      personality: prefs.personality, skillsOff: prefs.skillsOff,
       generate: voice ? undefined : generate,
       webSearch: wantsWeb(conv.mode), searchText: userMsg.content, searchPrevious: previousUserText(history),
     });

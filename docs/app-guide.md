@@ -2,7 +2,8 @@
 
 What Colon tells users about its own app: where every setting lives and how each feature is turned on. Written from
 the app itself (`apps/chat/src/pages/help.js`, `pages/settings.js`, `components/wake-word-settings.js`,
-`components/saga-settings.js`, `components/app-row.js`, `pages/memory.js`, `pages/projects.js`) and
+`components/saga-settings.js`, `components/app-row.js`, `pages/memory.js`, `pages/projects.js`,
+`pages/customize.js`) and
 `docs/os-assistant/`. Keep it in step with them: when a setting moves or is renamed, change it here too.
 
 The API reads this file at startup (`services/api/src/modules/appguide`). When a user asks how to do something in
@@ -79,6 +80,15 @@ tell it (your name, nickname, what to call you, where you live, school, job, lik
 requests). It never saves passwords, PINs or card numbers. A "Saved to memory" chip appears under your message with
 **Undo**. On the Memory screen you can view, edit, delete or clear all notes, or turn memory off (notes stay until
 you delete them). Project memories are on each project's page.
+
+## Customize (plugins, personality, connected apps)
+<!-- keys: customize, personality, tone, professional, friendly, concise, playful, plugins, plugin, skills, connected apps -->
+Signed-in only. **Customize** in the sidebar (right after Workspace), or Settings › Memory and projects ›
+**Customize** (or open /customize). **Plugins**: the skills Colon uses when they fit your message; switch any off.
+**Memory**: opens the Memory screen (shows when it last changed, or Off). **Personality**: how Colon talks in every
+chat: Default (adapts to you), Professional, Friendly, Concise or Playful. Fun and stickers (Settings › Chat) still
+decides whether stickers are allowed. **Email** (Gmail, send only) shows Set up once it is switched on for your
+server. Calendar, Contacts, Wallet, Passwords and Location are coming soon.
 
 ## Projects
 <!-- keys: project, projects, folder, instructions, project files, move to project, group chats -->

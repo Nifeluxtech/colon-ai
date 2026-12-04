@@ -123,8 +123,9 @@ async function respond(o) {
       if (web && !web.ok) { prefix += UNAVAILABLE; text = prefix; sse.send('delta', { text: UNAVAILABLE }); }
     }
     // v0.32.0: the bundled skills that fit this message (modules/skills), named first in the thought process
+    // 0.41.0: minus the ones the user switched off in Customize › Plugins (o.skillsOff)
     const picked = o.voice || o.skills === false ? [] : skills.pick(o.userText != null ? o.userText : o.searchText,
-      { mode: o.mode || 'general' });
+      { mode: o.mode || 'general', off: o.skillsOff });
     if (picked.length) think(`Using the ${picked.map((s) => s.title).join(' and ')} skill${picked.length > 1 ? 's'
       : ''}.\n\n`);
     let result;
@@ -136,7 +137,7 @@ async function respond(o) {
         mode: o.mode, language: o.language, model: o.model, name: o.name, signal: ctl.signal, routing: cfg,
         messages: safety.redactMessages(o.history).messages, fetch: o.fetch,
         taskText: o.userText != null ? o.userText : o.searchText, attachments: o.attachments,
-        web: Boolean(web && web.ok), voice: Boolean(o.voice), fun: o.fun !== false,
+        web: Boolean(web && web.ok), voice: Boolean(o.voice), fun: o.fun !== false, personality: o.personality,
         context: [verdict.guidance, webContext, o.project && o.project.block, o.extraContext, skills.block(picked)]
           .filter(Boolean).join('\n\n'),
         timeouts: cfg.hedge ? { ...(o.timeouts || {}), hedge: cfg.hedge } : o.timeouts,

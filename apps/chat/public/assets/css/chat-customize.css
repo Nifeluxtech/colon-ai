@@ -1,0 +1,47 @@
+/* Colon AI · Customize screen (0.41.0, pages/customize.js): a back button and centred title, then grouped rounded
+   cards of rows (tinted icon, title, value on the right, chevron). Works in both themes from the kit's tokens. */
+.cz-screen{max-width:640px;margin:0 auto;padding-bottom:var(--sp-10)}
+.cz-head{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:var(--sp-2);margin:var(--sp-2) 0
+  var(--sp-6)}
+.cz-back{width:44px;height:44px;border-radius:50%;background:var(--glass-2);border:1px solid var(--line)}
+.cz-back svg{width:20px;height:20px}
+.cz-title{margin:0;text-align:center;font-size:var(--fs-lg);font-weight:700;letter-spacing:-.01em}
+.cz-group{border-radius:var(--r-2xl);background:var(--elev-1);box-shadow:var(--sh-xs),var(--inset-hi)}
+.cz-group + .cz-group{margin-top:var(--sp-6)}
+.cz-row{min-height:60px;padding:12px 18px;gap:var(--sp-3);cursor:pointer;color:var(--text)}
+.cz-row .title{font-size:var(--fs-lg);font-weight:500}
+.cz-row .ico.cz-ico{width:32px;height:32px;border-radius:10px;background:var(--cz-bg);color:var(--cz-fg)}
+.cz-row .ico.cz-ico svg{width:19px;height:19px}
+.cz-val{flex:none;max-width:52%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-2);
+  font-size:var(--fs-base)}
+.cz-val:empty::before{content:"";display:inline-block;width:56px;height:10px;border-radius:5px;
+  background:var(--line);vertical-align:middle}
+.cz-val.soon{color:var(--muted)}
+.cz-val.act{color:var(--focus);font-weight:500}
+.cz-row .chev{margin-left:-4px}
+.cz-teal{--cz-fg:#14B8A6;--cz-bg:rgba(20,184,166,.16)}
+.cz-orange{--cz-fg:#F59E0B;--cz-bg:rgba(245,158,11,.16)}
+.cz-sky{--cz-fg:#38BDF8;--cz-bg:rgba(56,189,248,.16)}
+.cz-slate{--cz-fg:#94A3B8;--cz-bg:rgba(148,163,184,.18)}
+.cz-blue{--cz-fg:#6B8CFF;--cz-bg:rgba(107,140,255,.16)}
+.cz-violet{--cz-fg:#A78BFA;--cz-bg:rgba(167,139,250,.18)}
+.cz-green{--cz-fg:#34D17A;--cz-bg:rgba(52,209,122,.16)}
+[data-theme="light"] .cz-teal{--cz-fg:#0F9488}
+[data-theme="light"] .cz-orange{--cz-fg:#D97706}
+[data-theme="light"] .cz-sky{--cz-fg:#0284C7}
+[data-theme="light"] .cz-slate{--cz-fg:#475569}
+[data-theme="light"] .cz-blue{--cz-fg:#4169E1}
+[data-theme="light"] .cz-violet{--cz-fg:#7C3AED}
+[data-theme="light"] .cz-green{--cz-fg:#16A34A}
+/* sheets (Plugins, Personality) */
+.cz-sheet{max-height:86dvh;overflow-y:auto}
+.cz-lead{margin:6px 0 14px}
+.cz-sheet-list{border-radius:var(--r-lg)}
+.cz-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px}
+.cz-pick{cursor:pointer;color:var(--text)}
+.cz-pick .sub{white-space:normal}
+.cz-tick{flex:none;width:22px;height:22px;color:var(--focus);opacity:0}
+.cz-tick svg{width:20px;height:20px}
+.cz-pick[aria-checked="true"] .cz-tick{opacity:1}
+.cz-pick[aria-checked="true"] .title{color:var(--focus)}
+@media (max-width:480px){.cz-row{padding:12px 16px}.cz-row .title{font-size:var(--fs-base)}}

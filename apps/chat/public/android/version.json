@@ -1,17 +1,17 @@
 {
-  "versionName": "0.40.1",
-  "versionCode": 4001,
-  "apkUrl": "https://github.com/Nifeluxtech/colon-ai/releases/download/v0.40.1/colon-ai-0.40.1.apk",
-  "releaseUrl": "https://github.com/Nifeluxtech/colon-ai/releases/tag/v0.40.1",
-  "notes": "A new navy look for the in-chat browser: its new-tab page with Quick Access and search shortcuts, and new sheets for tabs and downloads.",
+  "versionName": "0.41.0",
+  "versionCode": 4100,
+  "apkUrl": "https://github.com/Nifeluxtech/colon-ai/releases/download/v0.41.0/colon-ai-0.41.0.apk",
+  "releaseUrl": "https://github.com/Nifeluxtech/colon-ai/releases/tag/v0.41.0",
+  "notes": "New Customize page: see your plugins, memory and personality in one place, and pick how Colon talks to you (Professional, Friendly, Concise or Playful).",
   "minSupportedVersionCode": 0,
-  "publishedAt": "2026-12-01",
+  "publishedAt": "2026-12-04",
   "browser": {
-    "versionName": "0.40.1",
-    "versionCode": 4001,
-    "apkUrl": "https://github.com/Nifeluxtech/colon-ai/releases/download/v0.40.1/colon-browser-0.40.1.apk",
-    "releaseUrl": "https://github.com/Nifeluxtech/colon-ai/releases/tag/v0.40.1",
-    "notes": "Colon Browser has a new premium look: a navy home page with Quick Access, Study / Developer / Research search, Hey Colon and Browser Tools, plus new sheets for tabs, bookmarks, history, downloads and the menu.",
+    "versionName": "0.41.0",
+    "versionCode": 4100,
+    "apkUrl": "https://github.com/Nifeluxtech/colon-ai/releases/download/v0.41.0/colon-browser-0.41.0.apk",
+    "releaseUrl": "https://github.com/Nifeluxtech/colon-ai/releases/tag/v0.41.0",
+    "notes": "Released alongside Colon AI 0.41.0 (no browser changes).",
     "minSupportedVersionCode": 0
   }
 }

@@ -3,6 +3,7 @@
 // Every prompt carries the safety section from modules/safety (refusals, no prompt leaks, untrusted-content rule).
 const { SYSTEM: SAFETY } = require('../safety');
 const { funRule } = require('./fun');
+const { personalityRule } = require('./personality');
 const LANGUAGE_NAMES = { en: 'English', pcm: 'Nigerian Pidgin (Naijá)', yo: 'Yorùbá', ha: 'Hausa', ig: 'Igbo' };
 
 const BASE = [
@@ -138,11 +139,13 @@ const VOICE = 'Voice: this is a spoken conversation and your reply is read aloud
 
 // web: true when numbered web sources follow (Research mode with search); context: extra system text appended last.
 // fun: false when the user set Fun to Off (0.37.0); otherwise the tone follows the user (modules/ai/fun.js).
+// personality (0.41.0): the user's choice in Customize (modules/ai/personality.js); 'default' adds nothing.
 function systemPrompt({ mode = 'general', language = 'en', name = '', web = false, context = '', voice = false,
-  fun = true } = {}) {
+  fun = true, personality = 'default' } = {}) {
   const modeText = mode === 'research' ? `${MODES.research}\n${web ? RESEARCH_WEB : RESEARCH_NO_WEB}` : (MODES[mode]
     || MODES.general);
-  return [BASE, SAFETY, modeText, voice ? VOICE : '', funRule({ mode, voice, fun }), languageRule(language),
+  return [BASE, SAFETY, modeText, voice ? VOICE : '', personalityRule(personality),
+    funRule({ mode, voice, fun, personality }), languageRule(language),
     name ? `The user's name is ${String(name).replace(/[\r\n<>]+/g, ' ').slice(0, 80)}.` : '', context]
     .filter(Boolean).join('\n\n');
 }

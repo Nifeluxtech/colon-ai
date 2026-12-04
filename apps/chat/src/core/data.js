@@ -36,6 +36,8 @@
      DELETE /uploads/:id    GET /uploads/:id/file
             Limits enforced server-side too: images 10 MB, PDF/docs 20 MB, text 2 MB, 5 files per message.
      GET    /chat/settings   PATCH /chat/settings { ... }   GET /chat/stats
+     GET    /chat/skills -> { skills:[{ id,title,description,modes,source,license,on }] } (0.41.0, Customize)
+     GET    /gmail -> { configured, connected, email } (PR #76; Customize shows Coming soon while it 404s)
      POST   /chat/guest { messages:[{role,content,attachments}], mode, model, language } -> text/event-stream
             (nothing saved)
      POST   /chat/guest/extract (multipart: file) -> { attachment:{ id,name,kind,text,... } } (read once, not stored)

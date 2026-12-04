@@ -55,6 +55,7 @@ pressed (Log in or Sign up) and offers a link to switch.
 | POST | `/uploads` | multipart `file` (+ `recorder=1`, `duration` for voice notes) | `{ attachment: { id, name, type, size, kind, width?, height?, pages?, words?, note? } }` |
 | GET · DELETE | `/uploads/:id/file` · `/uploads/:id` · `/uploads` | | file · `{ ok: true }` |
 | GET · PATCH | `/chat/settings` | settings object (validated keys only) | `{ settings }` |
+| GET | `/chat/skills` (0.41.0) | | `{ skills:[{ id, title, description, modes, source, license, on }] }` (Customize › Plugins; switch off with settings `skillsOff`) |
 | GET | `/chat/stats` · `/chat/usage` | | counts and storage · `{ used, limit, remaining, guest, provider_configured }` |
 | POST | `/chat/guest` (sets an anonymous `colon_gid` cookie for the guest daily limit) | `{ messages: [{ role, content, attachments: [{ name, kind, text }] }], mode, model, language }` (signed-in temporary chats may send `attachment_ids`) | `text/event-stream`, nothing saved |
 | POST | `/study/cbt` | `{ subject, topic?, exam: 'waec'\|'neco'\|'jamb'\|'university'\|'general', language, avoid?: string[≤40] }` | `{ questions: [{ q, options[4], answer, explanation }], durationSec: 300, count, exam, examLabel, subject, topic }` (CBT practice test, v0.5.7; counted as one Study reply; nothing saved. Preview rejects with `offline` and the CBT screen says it needs a connection) |
