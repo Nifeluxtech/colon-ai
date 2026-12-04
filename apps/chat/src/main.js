@@ -18,6 +18,7 @@ import './pages/settings.js';
 import './pages/memory.js';
 import './pages/projects.js';
 import './pages/workspace.js';
+import './pages/customize.js';
 import './pages/cbt.js';
 import './pages/chat.js';
 
@@ -44,7 +45,7 @@ document.addEventListener('DOMContentLoaded', function () {
       ws('/', ''), ws('/c/:id', ''), ws('/history', 'History'), ws('/saved', 'Saved'),
       ws('/explore', 'Explore'), ws('/settings', 'Settings'), ws('/help', 'Help'), ws('/share/:token', 'Shared chat'),
       ws('/cbt', 'CBT practice test'), ws('/memory', 'Memory'), ws('/projects', 'Projects'), ws('/p/:id', 'Project'),
-      ws('/workspace', 'Workspace'), ws('/w/:id', 'Workspace')
+      ws('/workspace', 'Workspace'), ws('/w/:id', 'Workspace'), ws('/customize', 'Customize')   // 0.41.0
     ]
   });
 });

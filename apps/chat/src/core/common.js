@@ -40,6 +40,7 @@ var DEFAULT_SETTINGS = {
   enterToSend: true, defaultMode: 'general', defaultModel: null, showMeta: true, linksInPanel: true,
     browserLayout: 'split', browserMode: 'ai',
   streaming: true, textSize: 'md', saveHistory: true, shareFeedback: true,
+  personality: 'default', skillsOff: [],   // 0.41.0: Customize
   voice: { lang: 'en-NG', method: 'auto', autoSend: false, readAloudRate: 1, readAloudVoice: 'auto',
     speaker: 'female' }
 };

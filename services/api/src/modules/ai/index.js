@@ -9,6 +9,7 @@ module.exports = {
   limits: require('./limits'),
   prompts: require('./prompts'),
   fun: require('./fun'),   // 0.37.0: tone that follows the user, and stickers
+  personality: require('./personality'),   // 0.41.0: the user's chosen personality (Customize)
   client: require('./client'),
   sse: require('./sse'),
   calls: require('./calls'),

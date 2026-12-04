@@ -55,7 +55,7 @@ Tests: `npm test` (here) or `npm test` at the repo root.
 | POST/DELETE | `/conversations/:id/share` | signed in (owner) |
 | POST | `/messages/:id/feedback` | signed in (owner) |
 | POST/GET/DELETE | `/uploads`, `/uploads/:id/file`, `/uploads/:id` | signed in (owner) |
-| GET/PATCH | `/chat/settings`, GET `/chat/stats` | signed in |
+| GET/PATCH | `/chat/settings`, GET `/chat/stats`, GET `/chat/skills` (0.41.0) | signed in |
 
 Full request/response shapes and the SSE event format: `docs/frontend-data-adapters.md`.
 

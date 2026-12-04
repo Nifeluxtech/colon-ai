@@ -18,6 +18,9 @@ const DEFAULT_SETTINGS = {
     browserLayout: 'split',
     browserMode: 'ai',          // Phase 10: a new chat's browser mode, ai (AI only) or shared (AI + me)
   streaming: true, textSize: 'md', saveHistory: true, shareFeedback: true,
+  // 0.41.0 Customize: personality (modules/ai/personality.js; 'default' = adapts to the user, as before) and the
+  // bundled skills (Plugins) the user switched off, by id (modules/skills). Every skill is on until switched off.
+  personality: 'default', skillsOff: [],
   voice: { lang: 'en-NG', method: 'auto', autoSend: false, readAloudRate: 1 },
 };
 

@@ -1,7 +1,8 @@
 // Skills (v0.32.0): picks the bundled skills that fit a message and turns them into prompt text.
 //   pick(text, { mode, max }) -> [{ id, title, pack }]   the best matches, strongest first (max 2 by default)
 //   block(picked)             -> text for the model's context (each skill's guidance, capped), '' when none
-//   list()                    -> every skill with its title, description, source and licence (GET /skills)
+//   list()                    -> every skill with its title, description, source and licence (GET /chat/skills)
+//   ids()                     -> every skill id (Customize › Plugins validates the user's switches with it)
 // Matching is by words only (no extra model call), so it costs nothing and adds no wait. "use the <title> skill"
 // or "/skill <id>" picks one by name. Skill files are read once and cached.
 const fs = require('fs');
@@ -36,11 +37,13 @@ function named(text) {
     || t.includes(`${norm(s.id)} skill`));
 }
 
-function pick(text, { mode = 'general', max = 2 } = {}) {
+// off (0.41.0): ids the user switched off in Customize › Plugins; never picked, even by name.
+function pick(text, { mode = 'general', max = 2, off = [] } = {}) {
   const t = String(text || '');
   if (!t.trim()) return [];
-  const forced = named(t);
-  const scored = SKILLS.filter((s) => s.modes.includes(mode) && !forced.includes(s)).map((s) => {
+  const skip = new Set(Array.isArray(off) ? off : []);
+  const forced = named(t).filter((s) => !skip.has(s.id));
+  const scored = SKILLS.filter((s) => s.modes.includes(mode) && !forced.includes(s) && !skip.has(s.id)).map((s) => {
     const hits = t.match(new RegExp(s.words.source, 'gi'));
     return { s, n: hits ? hits.length : 0 };
   }).filter((x) => x.n > 0).sort((a, b) => b.n - a.n);
@@ -69,4 +72,6 @@ function list() {
     source: SOURCES[s.pack].url, license: SOURCES[s.pack].license }));
 }
 
-module.exports = { pick, block, list, CAP };
+const ids = () => SKILLS.map((s) => s.id);
+
+module.exports = { pick, block, list, ids, CAP };

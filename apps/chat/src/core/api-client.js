@@ -118,6 +118,10 @@ function RemoteChatData() {
     saveSettings: function (p) { return api('/chat/settings', { method: 'PATCH', body: p }).then(function (d) {
       settings = Object.assign({}, DEFAULT_SETTINGS, d.settings); return settings; }); },
     stats: function () { return api('/chat/stats').catch(function () { return { where: 'Your Colon account' }; }); },
+    // 0.41.0 Customize: the bundled skills (Plugins) and Gmail's status (GET /gmail, PR #76; a 404 = not there yet).
+    listSkills: function () { return api('/chat/skills'); },
+    gmailStatus: function () { return api('/gmail'); },
+    gmailConnect: function () { return api('/gmail/connect', { method: 'POST' }); },
     cbt: function (o) { return api('/study/cbt', { method: 'POST', body: o }); },  // CBT practice test (v0.5.7)
     // v0.15.0 (Blueprint B): memory and projects, signed-in only (pages/memory.js, pages/projects.js).
     getMemory: function (q) { return api('/memory' + (q && q.projectId ? '?project_id=' + encodeURIComponent(
